@@ -12,6 +12,9 @@
 
 # Job Transition with Claude
 
+> **Install:** paste `Install https://github.com/carljibrilsulaimanii/claude-job-transition` into
+> Claude Code. (Claude Code: follow [INSTALL.md](INSTALL.md).)
+
 Turn the work you actually did into your next job. Claude reads the record of your work (your
 Claude and ChatGPT chats, Slack or Teams, the email you sent, your calendar, your meeting
 transcripts), works out what you can really do and how well, and then uses that evidence to:
@@ -30,7 +33,9 @@ Nothing is sent, pushed, published or applied for without your yes.
 
 | You need | Why | Get it |
 |---|---|---|
-| Claude Desktop with Claude Code | runs the skills on your computer | https://claude.ai/download |
+| A paid Claude plan: **Pro ($20 a month) or higher** | includes Claude Code, which runs the skills on your computer | https://claude.ai/pricing, then the desktop app (use its **Code** tab): https://claude.ai/download |
+| Python 3.9 or newer, Git, and the `openpyxl` Python package | the skills' scripts, GitHub pushes, the matrix Excel file | Claude checks and installs them with your OK during install |
+| GitHub CLI `gh`, Python package `python-docx` (optional) | easiest GitHub publishing; reading .docx records | same: Claude offers them during install |
 | **claude-ai-connector** skill | phases 0-2 and 4: lets Claude Code read your claude.ai chats | https://github.com/carljibrilsulaimanii/claude-code-to-claude-ai-connector |
 | **capabilities-matrix** skill | phases 2, 3, 6: evidence into a skills matrix | https://github.com/carljibrilsulaimanii/claude-job-transition (skills/capabilities-matrix) |
 | **pay-evaluation** skill | phase 3: what your workload should pay | https://github.com/carljibrilsulaimanii/claude-job-transition (skills/pay-evaluation) |
@@ -43,9 +48,17 @@ Nothing is sent, pushed, published or applied for without your yes.
 
 ## Install
 
-This repo holds three skills. Copy each folder under [`skills/`](skills/) into your Claude Code
-skills folder (`~/.claude/skills/` on macOS or Linux, `%USERPROFILE%\.claude\skills\` on
-Windows):
+Open Claude Code (the **Code** tab in the Claude desktop app, or `claude` in a terminal) and
+paste this one line:
+
+```
+Install https://github.com/carljibrilsulaimanii/claude-job-transition
+```
+
+Claude follows [INSTALL.md](INSTALL.md): it checks your plan, Python and the other
+prerequisites, installs anything missing after you say yes, copies the three skills into
+place, and sets up the other skills the phases use from GitHub. Then start a new session and
+say **"Start my job transition."**
 
 | Folder | What it does |
 |---|---|
@@ -53,26 +66,18 @@ Windows):
 | [`skills/capabilities-matrix/`](skills/capabilities-matrix/) | Reads your work history and builds an evidence-backed matrix of what you can do, at what level |
 | [`skills/pay-evaluation/`](skills/pay-evaluation/) | Compares your actual workload with your pay and sets a conservative, market and stretch range |
 
-macOS or Linux:
+<details><summary>Installing by hand instead</summary>
+
+With Python 3.9+ and Git installed:
 
 ```bash
 git clone https://github.com/carljibrilsulaimanii/claude-job-transition.git
-cp -R claude-job-transition/skills/* ~/.claude/skills/
+cd claude-job-transition
+python install.py --check   # lists anything missing and the command to install it
+python install.py           # copies the skills, creates config.json files, installs the other skills
 ```
 
-Windows (PowerShell):
-
-```powershell
-git clone https://github.com/carljibrilsulaimanii/claude-job-transition.git
-Copy-Item -Recurse claude-job-transition\skills\* "$HOME\.claude\skills\"
-```
-
-In each skill folder that has a `config.example.json`, copy it to `config.json` and fill it in
-(Claude can do this with you). `config.json` is yours: it's never committed.
-
-Then open Claude Code and ask: **"Start my job transition."** It installs any other skill it
-needs straight from the repos in the table above (`install_skills.py`), checks everything else
-(`check_stack.py`) and tells you what's missing and how to fix it.
+</details>
 
 **Staying up to date.** Fixes to these skills land on GitHub. A daily check
 (`sync_skills.py`, the same idea as the job-search skill's daily sync) downloads each skill's

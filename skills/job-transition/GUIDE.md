@@ -27,7 +27,9 @@ Nothing is sent, pushed, published or applied for without your yes.
 
 | You need | Why | Get it |
 |---|---|---|
-| Claude Desktop with Claude Code | runs the skills on your computer | https://claude.ai/download |
+| A paid Claude plan: **Pro ($20 a month) or higher** | includes Claude Code, which runs the skills on your computer | https://claude.ai/pricing, then the desktop app (use its **Code** tab): https://claude.ai/download |
+| Python 3.9 or newer, Git, and the `openpyxl` Python package | the skills' scripts, GitHub pushes, the matrix Excel file | Claude checks and installs them with your OK during install |
+| GitHub CLI `gh`, Python package `python-docx` (optional) | easiest GitHub publishing; reading .docx records | same: Claude offers them during install |
 | **claude-ai-connector** skill | phases 0-2 and 4: lets Claude Code read your claude.ai chats | https://github.com/carljibrilsulaimanii/claude-code-to-claude-ai-connector |
 | **capabilities-matrix** skill | phases 2, 3, 6: evidence into a skills matrix | https://github.com/carljibrilsulaimanii/claude-job-transition (skills/capabilities-matrix) |
 | **pay-evaluation** skill | phase 3: what your workload should pay | https://github.com/carljibrilsulaimanii/claude-job-transition (skills/pay-evaluation) |
@@ -38,10 +40,10 @@ Nothing is sent, pushed, published or applied for without your yes.
 | Optional connectors in Claude | Slack or Teams, Gmail or Outlook, Google or Outlook calendar, Granola, Google Drive, Indeed, LinkedIn | Claude Desktop: Customize > Connectors |
 | Optional exports | ChatGPT data export, Otter/Zoom/Gemini transcripts | each tool's export menu |
 
-Setup: put this skill in `~/.claude/skills/`, copy `config.example.json` to `config.json`, then
-ask Claude Code: **"Start my job transition."** It installs any missing skill straight from the
-repos above (`install_skills.py`), checks everything else (`check_stack.py`) and tells you what's
-missing and how to fix it.
+Setup: paste one line into Claude Code: `Install https://github.com/carljibrilsulaimanii/claude-job-transition`. Claude follows the
+repo's INSTALL.md: it checks your plan and prerequisites, installs anything missing after you
+say yes, copies the skills, and sets up the other skills from GitHub. Then start a new session
+and say **"Start my job transition."**
 
 **Staying up to date.** Fixes to these skills land on GitHub. A daily check
 (`sync_skills.py`, the same idea as the job-search skill's daily sync) downloads each skill's
