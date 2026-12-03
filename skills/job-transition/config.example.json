@@ -1,0 +1,66 @@
+{
+  "_about": "Copy to config.json and fill in. config.json holds everything about one person and is never committed (it is in .gitignore). Paths may use ~. Author: Jibril Sulaiman (with Claude Code), 2026-12-03.",
+  "person": {
+    "name": "Your Name",
+    "home_metro": "City, ST",
+    "remote_ok": true,
+    "linkedin": "https://www.linkedin.com/in/your-handle",
+    "booking_url": "",
+    "photo_url": "",
+    "existing_portfolio": ""
+  },
+  "workspace": "~/job-transition",
+  "deny_list": "~/job-transition/private/deny.txt",
+  "master_record": "~/job-transition/private/master_record.json",
+  "matrix_run": "",
+  "github": {
+    "user": "your-github-user",
+    "connection": "",
+    "commit_email": "12345678+your-github-user@users.noreply.github.com",
+    "guides_folder": "~/github-guides",
+    "ideas_doc": "~/github-guides/Repo_Ideas.md",
+    "job_search_repo_clone": ""
+  },
+  "portfolio": {
+    "host": "github-pages",
+    "_host_options": "github-pages (default) | cloudflare-pages (backup) | netlify | lovable | existing",
+    "repo": "your-github-user.github.io",
+    "custom_domain": ""
+  },
+  "extra_skill_roots": [],
+  "auto_update": {
+    "skip": [],
+    "_note": "Skills the daily update check leaves alone: your own working copies of skills you author and publish. Everything else follows GitHub."
+  },
+  "sources": {
+    "chatgpt_exports": [],
+    "transcript_folders": [],
+    "owner_speaker_labels": [
+      "Your Name",
+      "Me"
+    ],
+    "slack": {
+      "enabled": false,
+      "months": 12,
+      "workspaces": []
+    },
+    "teams": {
+      "enabled": false,
+      "months": 12
+    },
+    "email": {
+      "enabled": false,
+      "months": 12,
+      "keep_domains": []
+    },
+    "calendar": {
+      "enabled": false,
+      "months": 12
+    },
+    "granola": {
+      "enabled": false,
+      "months": 12
+    }
+  },
+  "_connection_note": "github.connection: mcp | gh | chrome (phase 5 asks when empty)"
+}

@@ -1,0 +1,6 @@
+# Per-person settings, private files and generated data never ship
+config.json
+private/
+*.jsonl
+__pycache__/
+*.pyc

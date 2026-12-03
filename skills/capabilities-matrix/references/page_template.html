@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  page_template.html
+  Author:  Jibril Sulaiman (with Claude Code)
+  Date:    2026-12-03 (v1.0)
+  What:    Page template for the capabilities-matrix skill. build_matrix.py replaces __TITLE__ and
+           __DATA__ and writes site/index.html, a self-contained page (no outside scripts or fonts)
+           that can be published as a claude.ai artifact.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#5d636e; --line:#e3e3df; --accent:#2f5d8a;
+  --l-expert:#1b5e20; --l-advanced:#2e7d32; --l-proficient:#66bb6a; --l-working:#c5e1a5; --l-exposure:#e6e6e2;
+  --l-ink-dark:#ffffff; --l-ink-light:#1d1f23; --chip:#eef2f6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e8e9eb; --muted:#a2a8b2; --line:#30343a; --accent:#7fb0dd;
+    --l-expert:#43a047; --l-advanced:#388e3c; --l-proficient:#2e5e31; --l-working:#24391f; --l-exposure:#2a2d31;
+    --l-ink-light:#e8e9eb; --chip:#262a30;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e8e9eb; --muted:#a2a8b2; --line:#30343a; --accent:#7fb0dd;
+  --l-expert:#43a047; --l-advanced:#388e3c; --l-proficient:#2e5e31; --l-working:#24391f; --l-exposure:#2a2d31;
+  --l-ink-light:#e8e9eb; --chip:#262a30;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.controls input,.controls select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-width:0}
+.controls input{flex:1 1 240px}
+.domain{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.domain>summary{cursor:pointer;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}
+.domain>summary::-webkit-details-marker{display:none}
+.domain>summary .n{color:var(--muted);font-weight:400;font-size:13px;white-space:nowrap}
+.cap{padding:4px 16px 12px}
+.cap h3{font-size:14px;margin:12px 0 6px;color:var(--muted);text-transform:none}
+.skill{border-top:1px solid var(--line);padding:8px 0}
+.skill-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;cursor:pointer}
+.lvl{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.lvl.Expert{background:var(--l-expert);color:var(--l-ink-dark)}
+.lvl.Advanced{background:var(--l-advanced);color:var(--l-ink-dark)}
+.lvl.Proficient{background:var(--l-proficient);color:var(--l-ink-light)}
+.lvl.Working{background:var(--l-working);color:var(--l-ink-light)}
+.lvl.Exposure{background:var(--l-exposure);color:var(--l-ink-light)}
+.meta{color:var(--muted);font-size:13px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip{background:var(--chip);border-radius:6px;padding:1px 7px;font-size:12px}
+.ev{display:none;margin:8px 0 4px;padding-left:12px;border-left:3px solid var(--line)}
+.skill.open .ev{display:block}
+.ev p{margin:4px 0;font-size:13px}
+.ev a{color:var(--accent)}
+.legend{color:var(--muted);font-size:13px;margin:24px 0 0}
+.empty{color:var(--muted);padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="stats" id="stats"></div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search skills, platforms, evidence" aria-label="Search">
+    <select id="lvl" aria-label="Level"><option value="">All levels</option></select>
+    <select id="rec" aria-label="Recency"><option value="">Any time</option><option>Current</option><option>Recent</option><option>Past</option></select>
+    <select id="plat" aria-label="Platform"><option value="">All platforms</option></select>
+    <select id="ho" aria-label="Hands-on"><option value="">Hands-on or advisory</option><option value="yes">Hands-on only</option></select>
+  </div>
+  <div id="list"></div>
+  <p class="legend">Levels come from the evidence: Expert = depth 4+ in 4+ conversations with 2+ shipped; Advanced = depth 4+ in 2+ conversations or shipped; Proficient = depth 3; Working = depth 2; Exposure = depth 1. Depth: 1 learned or asked, 2 applied with guidance, 3 built and used it, 4 designed or solved a hard problem, 5 set the standard or taught others. Hands-on = built, configured or debugged it in a Claude Code session.</p>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var rows = D.matrix, meta = D.meta;
+  var LV = ["Expert","Advanced","Proficient","Working","Exposure"];
+  document.getElementById('title').textContent = meta.title;
+  document.getElementById('sub').textContent = 'Built ' + meta.built + ' from ' + meta.evidence_rows + ' evidence rows across ' + meta.conversations + ' conversations (newest evidence ' + meta.newest_evidence + ').';
+  var lvCount = {}; rows.forEach(function(r){ lvCount[r.level] = (lvCount[r.level]||0)+1; });
+  var stats = [[meta.skills,'atomic skills'],[meta.domains,'domains'],[(lvCount.Expert||0)+(lvCount.Advanced||0),'Expert + Advanced'],[rows.filter(function(r){return r.recency==='Current';}).length,'used in the last 90 days'],[meta.conversations,'conversations read']];
+  document.getElementById('stats').innerHTML = stats.map(function(s){return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join('');
+  var lvlSel = document.getElementById('lvl');
+  LV.forEach(function(l){ var o=document.createElement('option'); o.textContent=l; lvlSel.appendChild(o); });
+  var plats = {}; rows.forEach(function(r){ r.platforms.split(',').forEach(function(p){ p=p.trim(); if(p) plats[p]=(plats[p]||0)+1; }); });
+  var platSel = document.getElementById('plat');
+  Object.keys(plats).sort(function(a,b){return plats[b]-plats[a];}).forEach(function(p){ var o=document.createElement('option'); o.value=p; o.textContent=p+' ('+plats[p]+')'; platSel.appendChild(o); });
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function link(l){ return /^https?:/.test(l) ? '<a href="'+esc(l)+'" target="_blank" rel="noopener">open</a>' : '<span class="meta">'+esc(l)+'</span>'; }
+  function render(){
+    var q = document.getElementById('q').value.toLowerCase(), lv = lvlSel.value, rec = document.getElementById('rec').value, pl = platSel.value, ho = document.getElementById('ho').value;
+    var f = rows.filter(function(r){
+      if (lv && r.level !== lv) return false;
+      if (rec && r.recency !== rec) return false;
+      if (pl && r.platforms.indexOf(pl) < 0) return false;
+      if (ho && r.hands_on !== 'yes') return false;
+      if (q){ var hay = (r.domain+' '+r.capability+' '+r.skill+' '+r.platforms+' '+r.artifacts+' '+r.examples.map(function(e){return e.title+' '+e.evidence;}).join(' ')).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      return true;
+    });
+    if (!f.length){ document.getElementById('list').innerHTML = '<div class="empty">No skills match these filters.</div>'; return; }
+    var byD = {}; f.forEach(function(r){ (byD[r.domain] = byD[r.domain] || {}); (byD[r.domain][r.capability] = byD[r.domain][r.capability] || []).push(r); });
+    var html = Object.keys(byD).sort().map(function(d){
+      var caps = byD[d], n = 0; Object.keys(caps).forEach(function(c){ n += caps[c].length; });
+      return '<details class="domain"'+(q||lv||rec||pl||ho?' open':'')+'><summary><span>'+esc(d)+'</span><span class="n">'+n+' skills</span></summary>' +
+        Object.keys(caps).sort().map(function(c){
+          return '<div class="cap"><h3>'+esc(c)+'</h3>' + caps[c].map(function(r){
+            return '<div class="skill"><div class="skill-head"><div><div>'+esc(r.skill)+'</div>' +
+              '<div class="meta">depth '+r.max_depth+' &middot; '+r.conversations+' conversation'+(r.conversations===1?'':'s')+' &middot; '+r.shipped+' shipped &middot; '+esc(r.first_seen)+' to '+esc(r.last_seen)+' ('+r.recency+')'+(r.hands_on==='yes'?' &middot; hands-on':'')+'</div>' +
+              '<div class="chips">'+r.platforms.split(',').filter(function(p){return p.trim();}).map(function(p){return '<span class="chip">'+esc(p.trim())+'</span>';}).join('')+'</div></div>' +
+              '<span class="lvl '+r.level+'">'+r.level+'</span></div>' +
+              '<div class="ev">'+(r.artifacts?'<p><b>Produced:</b> '+esc(r.artifacts)+'</p>':'')+'<p class="meta">Actions: '+esc(r.actions)+' &middot; Role: '+esc(r.roles)+'</p>' +
+              r.examples.map(function(e){ return '<p>'+esc(e.date)+' &middot; <b>'+esc(e.title)+'</b> ('+esc(e.action)+', depth '+e.depth+(e.outcome?', '+esc(e.outcome):'')+'): '+esc(e.evidence)+' '+link(e.link)+'</p>'; }).join('') + '</div></div>';
+          }).join('') + '</div>';
+        }).join('') + '</details>';
+    }).join('');
+    document.getElementById('list').innerHTML = html;
+  }
+  document.getElementById('list').addEventListener('click', function(e){ var h = e.target.closest('.skill-head'); if (h && !e.target.closest('a')) h.parentNode.classList.toggle('open'); });
+  ['q','lvl','rec','plat','ho'].forEach(function(id){ document.getElementById(id).addEventListener('input', render); });
+  render();
+})();
+</script>
+</body>
+</html>

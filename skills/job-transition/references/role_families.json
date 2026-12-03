@@ -1,0 +1,82 @@
+{
+  "_about": "Role families pick_roles.py scores a capabilities matrix against. Each family: the matrix domains that count toward it (weight 1.0 = core), core skill signals (regexes over skill + capability + platform text; coverage = share of core signals hit at Proficient or above), job titles the same work hides under, 2-3 word search phrases, and adjacent families. Add families freely; keep titles real and search phrases about outcomes or activities, not titles. Author: Jibril Sulaiman (with Claude Code), 2026-12-03.",
+  "families": {
+    "Marketing Operations": {
+      "domains": {"Marketing automation and workflows": 1.0, "CRM architecture and administration": 0.8, "Conversion tracking and attribution": 0.8, "Email and SMS messaging": 0.6, "Analytics, reporting and dashboards": 0.6, "Funnels, landing pages and web development": 0.4},
+      "core": ["workflow|automation|nurture|sequence", "attribution|utm|tracking", "crm|hubspot|marketo|salesforce|pardot", "report|dashboard|reconcil", "email|sms|campaign", "lead (scor|rout)|lifecycle"],
+      "titles": ["Marketing Operations Manager", "Senior Marketing Operations Manager", "Marketing Automation Manager", "Marketing Technology Manager", "Demand Generation Operations Manager", "Director of Marketing Operations", "HubSpot Marketing Operations Specialist"],
+      "search_phrases": ["marketing operations", "marketing automation", "martech stack", "campaign operations"],
+      "adjacent": ["Revenue Operations", "CRM Architect / Administrator", "Growth Marketing"]
+    },
+    "Revenue Operations": {
+      "domains": {"CRM architecture and administration": 1.0, "Sales operations and enablement": 1.0, "Payments, checkout and revenue systems": 0.8, "Analytics, reporting and dashboards": 0.8, "Marketing automation and workflows": 0.6, "Data engineering and integrations": 0.5},
+      "core": ["pipeline|deal stage", "round robin|routing|owner assign", "commission|rep (credit|attribution)|quota", "forecast|revenue report|dashboard", "stripe|payment|billing|subscription", "crm|hubspot|salesforce", "data (cleanup|hygiene|dedupe)|duplicate"],
+      "titles": ["Revenue Operations Manager", "Senior RevOps Manager", "Sales Operations Manager", "GTM Operations Manager", "Business Systems Manager", "Revenue Systems Manager", "Director of Revenue Operations"],
+      "search_phrases": ["revenue operations", "sales operations", "gtm systems", "pipeline management"],
+      "adjacent": ["Marketing Operations", "CRM Architect / Administrator", "Business Systems Analyst"]
+    },
+    "CRM Architect / Administrator": {
+      "domains": {"CRM architecture and administration": 1.0, "Marketing automation and workflows": 0.8, "Data engineering and integrations": 0.7, "Documentation, SOPs and knowledge management": 0.4},
+      "core": ["custom object|association|propert", "workflow|automation", "permission|user|seat|access", "migrat", "integrat|webhook|api", "data model|schema|architect", "document|sop|buildout"],
+      "titles": ["HubSpot Administrator", "CRM Manager", "CRM Architect", "HubSpot Solutions Architect", "Salesforce Administrator", "CRM Systems Administrator", "HubSpot Consultant"],
+      "search_phrases": ["hubspot administrator", "crm administration", "crm migration", "crm architecture"],
+      "adjacent": ["Revenue Operations", "Implementation / Solutions Consultant", "Marketing Operations"]
+    },
+    "GTM / Automation Engineer": {
+      "domains": {"Data engineering and integrations": 1.0, "Software development and scripting": 0.9, "AI tooling, agents and automation engineering": 0.9, "Marketing automation and workflows": 0.6, "CRM architecture and administration": 0.5},
+      "core": ["api|webhook|integrat", "python|node|javascript|script", "custom code|serverless|function", "mcp|agent|claude|llm|ai", "etl|backfill|sync|pipeline", "zapier|make|n8n|apps script"],
+      "titles": ["GTM Engineer", "Growth Engineer", "Marketing Engineer", "Automation Engineer", "Integration Engineer", "AI Automation Engineer", "Solutions Engineer, Integrations"],
+      "search_phrases": ["gtm engineer", "marketing automation engineer", "workflow automation", "ai automation"],
+      "adjacent": ["Revenue Operations", "Implementation / Solutions Consultant", "AI Implementation / Enablement"]
+    },
+    "Implementation / Solutions Consultant": {
+      "domains": {"CRM architecture and administration": 0.9, "Data engineering and integrations": 0.8, "Documentation, SOPs and knowledge management": 0.8, "Project management and team leadership": 0.6, "Marketing automation and workflows": 0.6},
+      "core": ["migrat|implement|onboard", "requirement|spec|build doc|design", "train|walkthrough|teach", "integrat|api", "sop|guide|document", "vendor|client|stakeholder"],
+      "titles": ["Implementation Consultant", "Solutions Consultant", "HubSpot Solutions Consultant", "Technical Consultant", "Solutions Architect", "Implementation Manager", "Onboarding Specialist, Technical"],
+      "search_phrases": ["crm implementation", "solutions consultant", "technical onboarding", "systems implementation"],
+      "adjacent": ["CRM Architect / Administrator", "GTM / Automation Engineer", "Customer Success (Technical)"]
+    },
+    "Paid Media / Performance Marketing": {
+      "domains": {"Paid media and ad platforms": 1.0, "Conversion tracking and attribution": 0.8, "Analytics, reporting and dashboards": 0.6, "Content, creative and media production": 0.4, "Marketing strategy and offers": 0.4},
+      "core": ["meta|facebook|google ads|tiktok ads", "budget|bid|scal|campaign structure", "audience|lookalike|retarget", "capi|pixel|conversion", "roas|cpa|cpl", "agency|media buyer|creative test"],
+      "titles": ["Paid Media Manager", "Performance Marketing Manager", "Paid Social Manager", "Growth Marketing Manager, Paid", "Media Buyer", "Digital Advertising Manager", "Acquisition Marketing Manager"],
+      "search_phrases": ["paid media", "performance marketing", "paid social", "user acquisition"],
+      "adjacent": ["Growth Marketing", "Marketing Analytics", "Marketing Operations"]
+    },
+    "Growth Marketing": {
+      "domains": {"Marketing strategy and offers": 1.0, "Paid media and ad platforms": 0.7, "Funnels, landing pages and web development": 0.7, "Analytics, reporting and dashboards": 0.6, "Email and SMS messaging": 0.6, "Events, webinars and live production": 0.5},
+      "core": ["funnel|landing page|conversion rate", "offer|pricing|upsell|downsell", "webinar|free class|event", "experiment|test|a/b", "lifecycle|retention|re-engage", "acquisition|lead gen"],
+      "titles": ["Growth Marketing Manager", "Head of Growth", "Director of Growth Marketing", "Funnel Strategist", "Digital Marketing Manager", "Lifecycle Marketing Manager", "Webinar / Event Marketing Manager"],
+      "search_phrases": ["growth marketing", "funnel optimization", "webinar marketing", "lifecycle marketing"],
+      "adjacent": ["Paid Media / Performance Marketing", "Marketing Operations"]
+    },
+    "Marketing / Revenue Analytics": {
+      "domains": {"Analytics, reporting and dashboards": 1.0, "Conversion tracking and attribution": 0.8, "Data engineering and integrations": 0.6, "Software development and scripting": 0.4},
+      "core": ["report|dashboard", "reconcil|discrepan|audit", "sql|python|excel|sheets", "attribution|cohort|funnel analysis", "projection|forecast|model", "kpi|metric defin"],
+      "titles": ["Marketing Analytics Manager", "Marketing Data Analyst", "Revenue Analyst", "Growth Analyst", "Business Intelligence Analyst", "Analytics Engineer (Marketing)"],
+      "search_phrases": ["marketing analytics", "attribution analysis", "revenue reporting", "marketing data"],
+      "adjacent": ["Marketing Operations", "Revenue Operations"]
+    },
+    "AI Implementation / Enablement": {
+      "domains": {"AI tooling, agents and automation engineering": 1.0, "Conversational AI and chatbots": 0.8, "Documentation, SOPs and knowledge management": 0.6, "Project management and team leadership": 0.5, "Data engineering and integrations": 0.5},
+      "core": ["claude|chatgpt|llm|gpt|ai agent", "skill|prompt|knowledge base", "mcp|connector|integrat", "train|setup for (team|teammates)|enable", "chatbot|text agent|voice agent", "automation|workflow"],
+      "titles": ["AI Automation Specialist", "AI Implementation Manager", "AI Enablement Lead", "AI Solutions Consultant", "Conversational AI Manager", "AI Operations Manager"],
+      "search_phrases": ["ai implementation", "ai automation", "ai enablement", "conversational ai"],
+      "adjacent": ["GTM / Automation Engineer", "Implementation / Solutions Consultant"]
+    },
+    "Technical Program / Project Manager": {
+      "domains": {"Project management and team leadership": 1.0, "Events, webinars and live production": 0.6, "Documentation, SOPs and knowledge management": 0.6, "Data engineering and integrations": 0.4},
+      "core": ["asana|jira|project plan|task", "launch|rollout|cutover|deadline", "vendor|stakeholder|cross-team", "manage|direct|priorit", "run of show|day-of|incident", "sop|playbook"],
+      "titles": ["Technical Program Manager", "Technical Project Manager", "Marketing Technology Program Manager", "Systems Project Manager", "Launch Manager", "Operations Program Manager"],
+      "search_phrases": ["technical program management", "systems launch", "cross-functional delivery", "project management"],
+      "adjacent": ["Implementation / Solutions Consultant", "Revenue Operations"]
+    },
+    "Web / Funnel Developer": {
+      "domains": {"Funnels, landing pages and web development": 1.0, "Domains, DNS and email infrastructure": 0.7, "Software development and scripting": 0.6, "Conversion tracking and attribution": 0.5},
+      "core": ["html|css|javascript|module|template", "landing page|funnel page|wordpress|cms", "dns|domain|redirect", "form|checkout page", "mobile|responsive|qa", "port|migrat|clone"],
+      "titles": ["Web Developer (Marketing)", "HubSpot CMS Developer", "Funnel Builder", "Marketing Web Developer", "Front-End Developer, Marketing", "WordPress Developer"],
+      "search_phrases": ["marketing website development", "hubspot cms", "landing page development", "funnel building"],
+      "adjacent": ["Growth Marketing", "GTM / Automation Engineer"]
+    }
+  }
+}

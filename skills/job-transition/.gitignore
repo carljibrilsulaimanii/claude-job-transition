@@ -1,0 +1,5 @@
+# job-transition skill: never ship per-person settings or anything private
+config.json
+private/
+*.jsonl
+__pycache__/

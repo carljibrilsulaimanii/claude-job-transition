@@ -1,0 +1,5 @@
+# Per-person settings and outputs never ship
+config.json
+private/
+*.jsonl
+__pycache__/

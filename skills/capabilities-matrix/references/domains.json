@@ -1,0 +1,28 @@
+{
+  "_about": "Top-level domains for the capabilities matrix. Every evidence row's domain must be one of these names exactly. Add a domain here only when a real cluster of skills fits none of them. Author: Jibril Sulaiman (with Claude Code), 2026-12-03.",
+  "domains": {
+    "Paid media and ad platforms": "Meta, Google, TikTok ads: plans, budgets, structure, audiences, creative briefs, agency management, platform settings.",
+    "Conversion tracking and attribution": "Pixels, server-side events (CAPI), conversion uploads, UTMs, first/last touch, attribution logic, tracking QA.",
+    "CRM architecture and administration": "Objects, properties, pipelines, associations, users and permissions, portal settings, data model design.",
+    "Marketing automation and workflows": "Workflow logic, triggers, branching, custom code steps, sequences, nurture, enrollment rules.",
+    "Payments, checkout and revenue systems": "Stripe, payment links, checkout pages, subscriptions, payment plans, BNPL and financing, payment routing, disputes.",
+    "Funnels, landing pages and web development": "Page builds and ports, modules, templates, HTML/CSS/JS, forms on pages, QA on desktop and phone, WordPress.",
+    "Domains, DNS and email infrastructure": "Domain routing, DNS records, redirects, sending domains, SPF/DKIM/DMARC, deliverability setup.",
+    "Email and SMS messaging": "Campaigns, broadcasts, templates, SMS platforms, short codes and compliance, voice notes, send cadence.",
+    "Conversational AI and chatbots": "Text and voice agents, knowledge bases, booking logic, bot guardrails, prompt design for customer-facing bots.",
+    "Data engineering and integrations": "APIs, webhooks, ETL, backfills, syncs between systems, MCP servers, scraping, data cleanup and dedupe.",
+    "Analytics, reporting and dashboards": "Reports, dashboards, reconciliations, projections, KPI definitions, cohort and funnel analysis.",
+    "Sales operations and enablement": "Sales pipelines, routing and round robin, rep attribution and commissions, dispositions, booking, sales reports.",
+    "Community and membership platforms": "Mighty Networks and similar: members, spaces, access, events, member data, impostor monitoring.",
+    "Events, webinars and live production": "Free classes, summits, live streams, replays, run of show, day-of technical support.",
+    "AI tooling, agents and automation engineering": "Claude Code, skills, subagents, MCP setup, prompt engineering for internal work, AI-assisted build pipelines.",
+    "Software development and scripting": "Python, Node, PowerShell, SQL, Git, local tooling, debugging code, app builds.",
+    "Documentation, SOPs and knowledge management": "Build docs, SOPs, handoff docs, audits written up, guides, knowledge bases for teams.",
+    "Project management and team leadership": "Task planning, Asana, priorities, directing builders, cross-team coordination, vendor management.",
+    "Marketing strategy and offers": "Offer design, funnels strategy, pricing input, positioning, campaign planning, content strategy.",
+    "Content, creative and media production": "Ad copy, scripts, video editing and transcription, design briefs, social content.",
+    "Finance operations and billing": "Ad spend billing, invoices, budget tracking, compensation and bonus math, financial reconciliations.",
+    "Career, consulting and business development": "Agency/consulting work, proposals, job search, interview prep, business plans.",
+    "Personal and other": "Personal-life tasks with no professional capability. Rows here are left out of the matrix by default."
+  }
+}

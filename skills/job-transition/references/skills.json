@@ -1,0 +1,99 @@
+{
+  "_about": "Every skill the job-transition phases use, where its published source lives, and which phases need it. install_skills.py installs missing ones from these sources. status: published = installable from GitHub; local-only = not published yet (offer to publish, phase 0). Author: Jibril Sulaiman (with Claude Code), 2026-12-03.",
+  "source_owner": "carljibrilsulaimanii",
+  "skills": [
+    {
+      "name": "job-transition",
+      "phases": "0-10",
+      "role": "this orchestrator",
+      "repo": "claude-job-transition",
+      "path": "skills/job-transition",
+      "status": "published",
+      "required": true
+    },
+    {
+      "name": "claude-ai-connector",
+      "phases": "0, 1, 2, 4",
+      "role": "reads claude.ai chats, projects and memory",
+      "repo": "claude-code-to-claude-ai-connector",
+      "path": "claude-ai-connector",
+      "status": "published",
+      "required": true
+    },
+    {
+      "name": "capabilities-matrix",
+      "phases": "2, 3, 6",
+      "role": "evidence into an atomic skills matrix",
+      "repo": "claude-job-transition",
+      "path": "skills/capabilities-matrix",
+      "status": "published",
+      "required": true
+    },
+    {
+      "name": "pay-evaluation",
+      "phases": "3",
+      "role": "workload vs pay, five methods",
+      "repo": "claude-job-transition",
+      "path": "skills/pay-evaluation",
+      "status": "published",
+      "required": true
+    },
+    {
+      "name": "github-guide-repo",
+      "phases": "4, 5",
+      "role": "repo ideas list and sanitized guide repos",
+      "repo": "claude-code-skills",
+      "path": "skills/github-guide-repo",
+      "status": "published",
+      "required": true
+    },
+    {
+      "name": "job-search",
+      "phases": "6, 7, 9",
+      "role": "market checks, tailoring rules, search, tracker, applications",
+      "repo": "claude-job-search-indeed-linkedin",
+      "path": "skills/job-search",
+      "status": "published",
+      "required": true
+    },
+    {
+      "name": "search-chat-sessions",
+      "phases": "1, 4",
+      "role": "find a specific past session when a source is unclear",
+      "repo": "claude-code-skills",
+      "path": "skills/search-chat-sessions",
+      "status": "published",
+      "required": false
+    },
+    {
+      "name": "share-skill",
+      "phases": "0",
+      "role": "share these skills with coworkers as a page",
+      "repo": "claude-code-skills",
+      "path": "skills/share-skill",
+      "status": "published",
+      "required": false
+    },
+    {
+      "name": "mindmap-3d",
+      "phases": "2, 8",
+      "role": "optional 3D map of the capabilities for the portfolio",
+      "repo": "mindmap-3d-skill",
+      "path": ".",
+      "status": "published",
+      "required": false
+    }
+  ],
+  "built_in": [
+    {
+      "name": "docx",
+      "phases": "7",
+      "role": "resume .docx files (ships with Claude)"
+    },
+    {
+      "name": "dataviz",
+      "phases": "1, 2",
+      "role": "chart rules for the findings pages (ships with Claude Code)"
+    }
+  ]
+}

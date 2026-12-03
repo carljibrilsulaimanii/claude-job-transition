@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  harvest_template.html
+  Author:  Jibril Sulaiman (with Claude Code)
+  Date:    2026-12-03 (v1.0)
+  What:    Phase 1 findings page for the job-transition skill. harvest_report.py replaces __DATA__.
+           Self-contained (no outside scripts or fonts). Chart colors: the dataviz reference
+           palette, fixed slot per source (color follows the source, never its rank).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest Report</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f5;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--line:#e4e4e0;--grid:#ececea;
+  --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;--series-6:#008a17;--series-7:#6a4ce2;
+  --warn-bg:#fff6e0;--warn-line:#f2c45c;--accent:#1b64be}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#121212;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--line:#2e2e2e;--grid:#262626;
+  --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;--series-6:#0aac23;--series-7:#9887ef;--warn-bg:#2b2412;--warn-line:#8a6a1c;--accent:#6aabf1}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121212;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--line:#2e2e2e;--grid:#262626;
+  --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;--series-6:#0aac23;--series-7:#9887ef;--warn-bg:#2b2412;--warn-line:#8a6a1c;--accent:#6aabf1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:30px 0 10px}
+.sub{color:var(--text-secondary);margin:0 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.tile{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font-size:24px;line-height:1.2}.tile span{color:var(--text-secondary);font-size:13px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--text-secondary);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px;font-size:13px;color:var(--text-secondary)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:3}
+.toggle{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--text-primary);border-radius:8px;padding:4px 10px;cursor:pointer;margin-left:auto}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bars div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 48px;gap:10px;align-items:center;margin:4px 0;font-size:14px}
+.bars .bar{height:10px;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.bars .v{text-align:right;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.gaps{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:10px 14px}
+.gaps li{margin:3px 0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+a{color:var(--accent)}
+.muted{color:var(--text-secondary);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Harvest Report</h1>
+  <p class="sub" id="sub"></p>
+  <div class="tiles" id="tiles"></div>
+
+  <h2>By source</h2>
+  <div class="card scroll"><table id="srcTable"></table></div>
+
+  <h2>Records per month</h2>
+  <div class="card">
+    <div class="row"><div class="legend" id="legend"></div><button class="toggle" id="tgl" type="button">Show table</button></div>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+    <div class="scroll" id="monthTable" hidden></div>
+  </div>
+
+  <h2>Platforms and tools mentioned</h2>
+  <p class="muted">Records that mention each platform at least once.</p>
+  <div class="card bars" id="plat"></div>
+
+  <h2>Largest threads, chats and meetings</h2>
+  <div id="top"></div>
+
+  <h2>Scrubbed and gaps</h2>
+  <p id="scrub"></p>
+  <div id="gaps"></div>
+  <p class="muted">Titles and counts only; no message text is on this page. Private until you share it.</p>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmt(n){return Number(n).toLocaleString();}
+  var srcs = D.sources, S = D.summary;
+  var first = srcs.map(function(s){return S[s].first;}).filter(Boolean).sort()[0] || '';
+  var last = srcs.map(function(s){return S[s].last;}).filter(Boolean).sort().slice(-1)[0] || '';
+  document.getElementById('sub').textContent = 'Built ' + D.built + '. ' + fmt(D.total) + ' records from ' + srcs.length + ' sources, ' + first + ' to ' + last + '.';
+  var own = srcs.reduce(function(a,s){return a + S[s].with_own_words;},0);
+  document.getElementById('tiles').innerHTML = [[fmt(D.total),'records harvested'],[srcs.length,'sources'],[fmt(own),'hold your own words'],[Object.keys(D.months).length,'months covered']]
+    .map(function(t){return '<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join('');
+  document.getElementById('srcTable').innerHTML = '<tr><th>Source</th><th class="n">Records</th><th>From</th><th>To</th><th class="n">With your own words</th><th class="n">Characters</th></tr>' +
+    srcs.map(function(s){var r=S[s];return '<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--series-'+D.slots[s]+');margin-right:8px"></i>'+esc(D.labels[s])+'</td><td class="n">'+fmt(r.records)+'</td><td>'+esc(r.first)+'</td><td>'+esc(r.last)+'</td><td class="n">'+fmt(r.with_own_words)+'</td><td class="n">'+fmt(r.chars)+'</td></tr>';}).join('');
+
+  // stacked monthly bars
+  var months = Object.keys(D.months).sort();
+  document.getElementById('legend').innerHTML = srcs.map(function(s){return '<span><i style="background:var(--series-'+D.slots[s]+')"></i>'+esc(D.labels[s])+'</span>';}).join('');
+  var W = 960, H = 280, L = 44, B = 36, T = 10, R = 8;
+  var tot = months.map(function(m){return srcs.reduce(function(a,s){return a + (D.months[m][s]||0);},0);});
+  var max = Math.max.apply(null, tot.concat([1]));
+  var nice = Math.pow(10, Math.floor(Math.log10(max))); var top = Math.ceil(max / nice) * nice;
+  var bw = (W - L - R) / Math.max(months.length,1), gap = Math.min(6, bw*0.25);
+  var y = function(v){return T + (H - T - B) * (1 - v/top);};
+  var svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Records per month by source">';
+  for (var g=0; g<=4; g++){var v = top*g/4; svg += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--grid)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--text-secondary)">'+fmt(Math.round(v))+'</text>';}
+  months.forEach(function(m,i){
+    var x = L + i*bw + gap/2, w = Math.max(bw - gap, 1), acc = 0, segs = srcs.filter(function(s){return D.months[m][s];});
+    segs.forEach(function(s,j){
+      var v = D.months[m][s], y0 = y(acc), y1 = y(acc+v), h = Math.max(y0 - y1 - (j < segs.length-1 ? 2 : 0), 1);
+      var isTop = j === segs.length-1;
+      var r = isTop ? Math.min(4, w/2, h) : 0;
+      var path = isTop ? 'M'+x+','+(y0)+' V'+(y1+r)+' Q'+x+','+y1+' '+(x+r)+','+y1+' H'+(x+w-r)+' Q'+(x+w)+','+y1+' '+(x+w)+','+(y1+r)+' V'+y0+' Z'
+                       : 'M'+x+','+y0+' V'+(y0-h)+' H'+(x+w)+' V'+y0+' Z';
+      svg += '<path d="'+path+'" fill="var(--series-'+D.slots[s]+')" data-m="'+m+'"/>';
+      acc += v;
+    });
+    svg += '<rect x="'+(L+i*bw)+'" y="'+T+'" width="'+bw+'" height="'+(H-T-B)+'" fill="transparent" data-i="'+i+'"/>';
+    if (months.length <= 18 || i % Math.ceil(months.length/12) === 0) svg += '<text x="'+(x+w/2)+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="11" fill="var(--text-secondary)">'+m+'</text>';
+  });
+  svg += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--text-secondary)" stroke-width="1"/></svg>';
+  var chart = document.getElementById('chart'), tip = document.getElementById('tip');
+  chart.insertAdjacentHTML('beforeend', svg);
+  chart.addEventListener('mousemove', function(ev){
+    var t = ev.target.closest('[data-i]'); if(!t){tip.style.display='none';return;}
+    var m = months[+t.getAttribute('data-i')];
+    tip.innerHTML = '<b>'+m+'</b> &middot; '+fmt(tot[+t.getAttribute('data-i')])+'<br>' + srcs.filter(function(s){return D.months[m][s];}).map(function(s){return '<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--series-'+D.slots[s]+');margin-right:5px"></i>'+esc(D.labels[s])+': '+fmt(D.months[m][s]);}).join('<br>');
+    var rc = chart.getBoundingClientRect(); var x = ev.clientX - rc.left + 12; if (x > rc.width - 180) x -= 200;
+    tip.style.left = x + 'px'; tip.style.top = (ev.clientY - rc.top - 10) + 'px'; tip.style.display = 'block';
+  });
+  chart.addEventListener('mouseleave', function(){tip.style.display='none';});
+  var mt = document.getElementById('monthTable');
+  mt.innerHTML = '<table><tr><th>Month</th>'+srcs.map(function(s){return '<th class="n">'+esc(D.labels[s])+'</th>';}).join('')+'<th class="n">Total</th></tr>' +
+    months.map(function(m,i){return '<tr><td>'+m+'</td>'+srcs.map(function(s){return '<td class="n">'+fmt(D.months[m][s]||0)+'</td>';}).join('')+'<td class="n">'+fmt(tot[i])+'</td></tr>';}).join('') + '</table>';
+  document.getElementById('tgl').addEventListener('click', function(){var show = mt.hidden; mt.hidden = !show; chart.hidden = show; this.textContent = show ? 'Show chart' : 'Show table';});
+
+  // platforms
+  var pmax = Math.max.apply(null, D.platforms.map(function(p){return p[1];}).concat([1]));
+  document.getElementById('plat').innerHTML = D.platforms.length ? D.platforms.map(function(p){return '<div><span>'+esc(p[0])+'</span><span class="bar" style="width:'+(100*p[1]/pmax)+'%"></span><span class="v">'+fmt(p[1])+'</span></div>';}).join('') : '<p class="muted">No platform patterns matched.</p>';
+
+  // top
+  document.getElementById('top').innerHTML = srcs.map(function(s,i){
+    return '<details'+(i===0?' open':'')+' class="card"><summary>'+esc(D.labels[s])+' ('+fmt(S[s].records)+')</summary><div class="scroll"><table><tr><th>Title</th><th>Date</th><th class="n">Turns</th></tr>' +
+      D.top[s].map(function(r){return '<tr><td>'+(r.link?'<a href="'+esc(r.link)+'" target="_blank" rel="noopener">'+esc(r.title)+'</a>':esc(r.title))+'</td><td>'+esc(r.date)+'</td><td class="n">'+r.turns+'</td></tr>';}).join('') + '</table></div></details>';
+  }).join('');
+
+  var sc = D.scrub || {};
+  document.getElementById('scrub').textContent = 'Removed before saving: ' + fmt(sc.secrets||0) + ' secrets, ' + fmt(sc.emails||0) + ' email addresses, ' + fmt(sc.phones||0) + ' phone numbers.';
+  document.getElementById('gaps').innerHTML = D.gaps.length ? '<div class="gaps"><b>Gaps to look at</b><ul>' + D.gaps.map(function(g){return '<li>'+esc(g)+'</li>';}).join('') + '</ul></div>' : '<p class="muted">No gaps found.</p>';
+})();
+</script>
+</body>
+</html>

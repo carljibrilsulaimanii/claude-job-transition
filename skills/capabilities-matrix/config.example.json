@@ -1,0 +1,230 @@
+{
+  "_about": "Per-person settings for the capabilities-matrix skill. Everything specific to one person (name, folders, claude.ai bridges, extra skill folders) lives here, so the skill itself stays generic. Platform and personal patterns are lowercase regexes. Author: Jibril Sulaiman (with Claude Code), 2026-12-03.",
+  "owner_name": "Your Name",
+  "default_out_all": "~/capabilities-matrix",
+  "default_out_work": "~/capabilities-matrix-work",
+  "claude_ai_bridges": [
+    {
+      "server": "claude-ai",
+      "label": "claude.ai",
+      "cache": "~/claude-ai-bridge/cache.sqlite"
+    }
+  ],
+  "extra_skill_roots": [],
+  "turn_chars": 350,
+  "claude_chars": 450,
+  "memory_chars": 900,
+  "batch_chars": 60000,
+  "max_turns_per_conversation": 20,
+  "personal_threshold": 2,
+  "personal_patterns": [
+    "health insurance",
+    "\\bsbc\\b",
+    "deductible",
+    "car (purchase|deal|financing|negotiat)",
+    "dealership",
+    "down payment",
+    "senate race",
+    "voting persuasion",
+    "mayor debate",
+    "dentist",
+    "tax (filing|return)",
+    "building a house",
+    "recipe",
+    "workout",
+    "mortgage",
+    "dating"
+  ],
+  "platforms": {
+    "HubSpot": [
+      "hubspot",
+      "\\bhubl\\b",
+      "app\\.hubspot",
+      "breeze"
+    ],
+    "Stripe": [
+      "stripe",
+      "payment link",
+      "payment_intent",
+      "\\bpi_[a-z0-9]"
+    ],
+    "Meta Ads": [
+      "\\bmeta\\b",
+      "facebook",
+      "ads manager",
+      "\\bcapi\\b",
+      "pixel",
+      "events manager"
+    ],
+    "Google Ads": [
+      "google ads",
+      "pmax",
+      "performance max",
+      "demand gen",
+      "gclid",
+      "conversion upload"
+    ],
+    "Google Analytics / GTM": [
+      "\\bga4\\b",
+      "google analytics",
+      "tag manager",
+      "\\bgtm\\b"
+    ],
+    "GoHighLevel": [
+      "gohighlevel",
+      "\\bghl\\b",
+      "highlevel",
+      "leadconnector"
+    ],
+    "Aloware": [
+      "aloware",
+      "alo ?ai"
+    ],
+    "Mighty Networks": [
+      "mighty networks",
+      "\\bmighty\\b",
+      "mn\\.co"
+    ],
+    "Slack": [
+      "slack"
+    ],
+    "Asana": [
+      "asana"
+    ],
+    "WordPress": [
+      "wordpress",
+      "\\bwp-",
+      "bluehost"
+    ],
+    "Domains / DNS / email auth": [
+      "\\bdns\\b",
+      "godaddy",
+      "\\bspf\\b",
+      "dkim",
+      "dmarc",
+      "cname",
+      "nameserver",
+      "sending domain"
+    ],
+    "Granola": [
+      "granola"
+    ],
+    "Zapier / Make": [
+      "zapier",
+      "make\\.com",
+      "\\bmake scenario"
+    ],
+    "Google Workspace": [
+      "google sheet",
+      "google doc",
+      "google drive",
+      "gmail",
+      "google calendar",
+      "apps script"
+    ],
+    "Lovable": [
+      "lovable"
+    ],
+    "GitHub": [
+      "github",
+      "git (push|commit|clone|pull)"
+    ],
+    "Supabase": [
+      "supabase"
+    ],
+    "Shopify": [
+      "shopify"
+    ],
+    "ActiveCampaign": [
+      "activecampaign"
+    ],
+    "SlickText / SMS": [
+      "slicktext",
+      "short ?code",
+      "\\bsms\\b",
+      "twilio",
+      "a2p",
+      "toll[- ]free"
+    ],
+    "YouTube / video": [
+      "youtube",
+      "ffmpeg",
+      "whisper",
+      "transcri",
+      "restream",
+      "\\bobs\\b",
+      "\\.mp4\\b"
+    ],
+    "TikTok / Instagram": [
+      "tiktok",
+      "instagram",
+      "\\breels?\\b"
+    ],
+    "Zoom / events": [
+      "zoom",
+      "webinar",
+      "livestream"
+    ],
+    "Python": [
+      "python",
+      "\\.py\\b",
+      "pip install",
+      "venv"
+    ],
+    "JavaScript / Node": [
+      "javascript",
+      "node\\.js",
+      "\\bnpm\\b",
+      "\\.m?js\\b",
+      "\\bnode \\S+\\.m?js"
+    ],
+    "HTML / CSS": [
+      "\\bcss\\b",
+      "\\bhtml\\b",
+      "module\\.html",
+      "stylesheet"
+    ],
+    "SQL": [
+      "\\bsql\\b",
+      "sqlite",
+      "select .* from",
+      "postgres"
+    ],
+    "PowerShell / Bash": [
+      "powershell",
+      "\\bbash\\b",
+      "\\.ps1\\b"
+    ],
+    "Claude / MCP / AI agents": [
+      "\\bmcp\\b",
+      "claude code",
+      "skill\\.md",
+      "subagent",
+      "claude artifact",
+      "anthropic",
+      "\\bskills?\\b"
+    ],
+    "ChatGPT / OpenAI": [
+      "chatgpt",
+      "openai",
+      "gpt-"
+    ],
+    "Miro": [
+      "miro"
+    ],
+    "LinkedIn": [
+      "linkedin"
+    ],
+    "Excel / reporting": [
+      "xlsx",
+      "excel",
+      "dashboard"
+    ]
+  },
+  "mcp_names": {
+    "claude-in-chrome": "Chrome automation",
+    "Claude_Browser": "Built-in browser",
+    "claude-ai": "claude.ai bridge"
+  },
+  "_mcp_names_note": "Connector ids in tool names (mcp__<id>__tool) mapped to readable names; unknown ids are shown as-is. Add one row per connector you use: the id is the part between mcp__ and the next __ in a tool name."
+}
